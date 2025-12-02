@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunivex Decorations & Event Planner - Booking Form</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <!-- SweetAlert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff8ee, #f2e2c6);
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .form-box {
+      max-width: 650px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+      animation: fadeUp 1s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Company Name Styling */
+    .company-title {
+      font-weight: 800;
+      text-align: center;
+      font-size: 30px;
+      background: linear-gradient(45deg, #c99645, #e7b972);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2.5s infinite;
+    }
+
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px rgba(201,150,69,0.4); }
+      50% { text-shadow: 0 0 15px rgba(201,150,69,0.7); }
+      100% { text-shadow: 0 0 5px rgba(201,150,69,0.4); }
+    }
+
+    /* Floating Labels */
+    .floating-label {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .floating-label input,
+    .floating-label select,
+    .floating-label textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #e2d5c2;
+      border-radius: 12px;
+      background: #fff;
+      transition: .3s;
+    }
+
+    .floating-label input:focus,
+    .floating-label select:focus,
+    .floating-label textarea:focus {
+      border-color: #d4a056;
+      box-shadow: 0 0 15px rgba(212,160,86,0.4);
+    }
+
+    .floating-label label {
+      position: absolute;
+      left: 15px;
+      top: 14px;
+      color: #8a7f72;
+      background: white;
+      padding: 0 5px;
+      transition: .25s;
+      pointer-events: none;
+    }
+
+    .floating-label input:focus + label,
+    .floating-label input:not(:placeholder-shown) + label,
+    .floating-label textarea:focus + label,
+    .floating-label textarea:not(:placeholder-shown) + label,
+    .floating-label select:focus + label,
+    .floating-label select:not([value=""]) + label {
+      top: -10px;
+      font-size: 12px;
+      color: #d4a056;
+    }
+
+    /* Other Decoration Text Box */
+    #other_box {
+      display: none;
+    }
+
+    /* Animated Button */
+    .btn-gold {
+      background: linear-gradient(45deg, #e7b972, #c99645);
+      color: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      width: 100%;
+      animation: pulse 2s infinite;
+      transition: .3s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="form-box" data-aos="zoom-in">
+
+      <h1 class="company-title">Lunivex Decorations & Event Planner</h1>
+      <h4 class="text-center text-secondary mb-4">🎉 Booking Form</h4>
+
+      <form id="submit-to-google-sheet">
+
+        <div class="floating-label">
+          <input type="text" name="name" placeholder=" " required />
+          <label>Full Name</label>
+        </div>
+
+        <div class="floating-label">
+          <input type="text" name="contact" placeholder=" " required />
+          <label>Contact Number</label>
+        </div>
+
+        <div class="floating-label">
+          <input type="email" name="email" placeholder=" " required />
+          <label>Email Address</label>
+        </div>
+
+        <div class="floating-label">
+          <input type="text" name="location" placeholder=" " required />
+          <label>Event Location</label>
+        </div>
+
+        <!-- Decoration Type -->
+        <div class="floating-label">
+          <select name="decoration_type" id="decoration_type" required>
+            <option value="" hidden></option>
+            <option value="Birthday Decoration">Birthday Decoration</option>
+            <option value="Anniversary Decoration">Anniversary Decoration</option>
+            <option value="Baby Shower">Baby Shower</option>
+            <option value="Welcome Baby">Welcome Baby</option>
+            <option value="Ring Ceremony">Ring Ceremony</option>
+            <option value="Custom Theme Decoration">Custom Theme Decoration</option>
+            <option value="Other">Other</option>
+          </select>
+          <label>Decoration Type</label>
+        </div>
+
+        <!-- Other box -->
+        <div class="floating-label" id="other_box">
+          <input type="text" name="other_decoration" placeholder=" " />
+          <label>Enter Other Decoration Type</label>
+        </div>
+
+        <div class="floating-label">
+          <input type="date" name="date" placeholder=" " required />
+          <label>Event Date</label>
+        </div>
+
+        <div class="floating-label">
+          <textarea name="message" rows="3" placeholder=" "></textarea>
+          <label>Message</label>
+        </div>
+
+        <button type="submit" class="btn-gold">Submit Booking</button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init();</script>
+
+  <!-- Show/Hide Other Field -->
+  <script>
+    const decoSelect = document.getElementById("decoration_type");
+    const otherBox = document.getElementById("other_box");
+
+    decoSelect.addEventListener("change", () => {
+      otherBox.style.display = decoSelect.value === "Other" ? "block" : "none";
+    });
+  </script>
+
+  <!-- Submit Script -->
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxoJuXaSaRafGNdncO_qLtv-DPDLVWaNmnXBq6oyFVvzsgdYj4r9sLsarL4kC6HPxPNbQ/exec";
+    const form = document.getElementById("submit-to-google-sheet");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      fetch(scriptURL, { method: "POST", body: new FormData(form) })
+        .then(() => {
+          Swal.fire({
+            title: "🎉 Booking Submitted!",
+            text: "We will contact you shortly.",
+            icon: "success",
+            confirmButtonColor: "#c99645"
+          });
+          form.reset();
+          otherBox.style.display = "none";
+        })
+        .catch(() => {
+          Swal.fire({
+            title: "❌ Submission Failed",
+            text: "Please check your Apps Script or Internet.",
+            icon: "error",
+            confirmButtonColor: "#c99645"
+          });
+        });
+    });
+  </script>
+
+</body>
+</html>
